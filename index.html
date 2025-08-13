@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yassine Benhadi - AI Specialist</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B4A',secondary:'#1E293B'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+   
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a2942 0%, #0F172A 100%);
+            opacity: 0.7;
+            z-index: -1;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #FF6B4A 0%, #FFC371 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #FF6B4A, #FFC371);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #1E293B;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF6B4A 0%, #FFC371 100%);
+            border-radius: 4px;
+            transition: width 1s ease-in-out;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+        }
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #2D3748;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            background-color: transparent;
+        }
+        .custom-checkbox:checked {
+            background-color: #FF6B4A;
+            border-color: #FF6B4A;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FF6B4A;
+            z-index: 1;
+        }
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 12px;
+            bottom: -12px;
+            width: 2px;
+            background: #2D3748;
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        .project-card {
+            overflow: hidden;
+            position: relative;
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0) 100%);
+            padding: 1.5rem;
+            transition: bottom 0.3s ease-in-out;
+        }
+        .project-card:hover .project-overlay {
+            bottom: 0;
+        }
+        .custom-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #1E293B;
+            outline: none;
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF6B4A;
+            cursor: pointer;
+        }
+        .custom-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF6B4A;
+            cursor: pointer;
+            border: none;
+        }
+        .custom-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .custom-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #1E293B;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .switch-slider {
+            background-color: #FF6B4A;
+        }
+        input:checked + .switch-slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                mirror: false
+            });
+        });
+    </script>
+    <!-- Navigation -->
+    <nav class="bg-[#131C31] py-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-['Pacifico'] text-white flex items-center">
+                <span class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-2">Y</span>
+                <span>Yassine</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-white hover:text-primary transition">About</a>
+                <a href="#skills" class="text-white hover:text-primary transition">Skills</a>
+                <a href="#projects" class="text-white hover:text-primary transition">Projects</a>
+                <a href="#experience" class="text-white hover:text-primary transition">Experience</a>
+                <a href="#contact" class="text-white hover:text-primary transition">Contact</a>
+            </div>
+            <a href="#contact" class="bg-primary text-white px-5 py-2 rounded-button whitespace-nowrap hover:bg-opacity-90 transition">Hire Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden" data-aos="fade-up">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/90 to-transparent"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2" data-aos="fade-right" data-aos-delay="200">
+                    <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4" data-aos="fade-up" data-aos-delay="400">
+                        Junior Full Stack Developer & AI Automation Enthusiast
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                        Hi, I'm <span class="gradient-text">Yassine Benhadi</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+                        I build web applications and explore smart automation with AI and n8n. Passionate about creating efficient, modern digital experiences.
+                    </p>
+                    
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="bg-primary text-white px-6 py-3 rounded-button whitespace-nowrap hover:bg-opacity-90 transition flex items-center gap-2">
+                            <i class="ri-eye-line"></i> View My Work
+                        </a>
+                        <a href="#contact" class="border border-gray-700 text-white px-6 py-3 rounded-button whitespace-nowrap hover:border-primary hover:text-primary transition">Contact Me</a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-delay="600">
+                    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.10.7/build/spline-viewer.js"></script>
+                        <spline-viewer url="https://prod.spline.design/weGybJEAYz6adoE7/scene.splinecode" class="w-64 h-64 md:w-80 md:h-80"></spline-viewer>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-[#0D1425]" data-aos="fade-up">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">About Me</div>
+                <h2 class="text-3xl md:text-4xl font-bold">Who I Am & What I Do</h2>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2" data-aos="fade-right" data-aos-delay="400">
+                    <h3 class="text-2xl font-semibold mb-6" data-aos="fade-up" data-aos-delay="600">My Professional Journey</h3>
+                    <p class="text-gray-300 mb-6">
+                        I'm Yassine Benhadi, a passionate digital development trainee exploring the intersection between web technologies and intelligent automation. As a first-year student in web development, I'm building a solid foundation while continuously seeking ways to enhance creativity and efficiency through AI tools.
+                    </p>
+                    <p class="text-gray-300 mb-8">
+                        I believe in learning by doing — whether it's designing interfaces, automating workflows with n8n, or using creative AI to simplify tasks. My goal is to grow into a well-rounded developer who not only builds modern solutions but also understands how to optimize and scale them using smart technologies.
+                    </p>
+                    
+                    
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-gray-400 mb-1">Name:</h4>
+                            <p class="font-medium">Yassine Benhadi</p>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-400 mb-1">Email:</h4>
+                            <p class="font-medium">benhadiyassinee@gmail.com</p>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-400 mb-1">Based in:</h4>
+                            <p class="font-medium">Casablanca, Morocco</p>
+                        </div>
+                        <div>
+                            <h4 class="text-gray-400 mb-1">Languages:</h4>
+                            <p class="font-medium">English, French, Arabic</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-primary text-white px-6 py-3 rounded-button whitespace-nowrap hover:bg-opacity-90 transition flex items-center gap-2">
+                            <i class="ri-download-line"></i> Download CV
+                        </a>
+                        <a href="#contact" class="border border-gray-700 text-white px-6 py-3 rounded-button whitespace-nowrap hover:border-primary hover:text-primary transition">Let's Connect</a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2" data-aos="fade-right" data-aos-delay="400">
+                    <h3 class="text-2xl font-semibold mb-6" data-aos="fade-up" data-aos-delay="600">My Expertise</h3>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Front-end</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Back-end</span>
+                            <span>55%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 55%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Creative AI -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Creative AI</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- n8n Automation -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">n8n Automation</span>
+                            <span>20%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Machine Learning -->
+                    <!-- <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Machine Learning</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div> -->
+                    
+                    <!-- API Integration -->
+                    <!-- <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">API Integration</span>
+                            <span>52%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 52%"></div>
+                        </div>
+                    </div> -->
+                    
+                    <!-- Data Analysis -->
+                    <!-- <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Data Analysis</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 88%"></div>
+                        </div>
+                    </div> -->
+                    
+                    <!-- Web Development -->
+                    
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        
+                        <div class="bg-[#131C31] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">5+</div>
+                            <p class="text-gray-400">Personal Projects</p>
+                        </div>
+                        <div class="bg-[#131C31] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">2+</div>
+                            <p class="text-gray-400">Collaborations</p>
+                        </div>
+                        <div class="bg-[#131C31] p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold gradient-text mb-2">10+</div>
+                            <p class="text-gray-400">AI-Based Workflows</p>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">My Skills</div>
+                <h2 class="text-3xl md:text-4xl font-bold">Technical Expertise</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-4">
+                    Building a solid foundation in full stack development while exploring automation and AI tools to create smarter, more efficient digital solutions.
+                </p>
+            </div>
+            
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                              <!-- Front-End Development -->
+<div class="card-hover bg-[#131C31] p-6 rounded-lg">
+    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+        <i class="ri-layout-2-line text-primary ri-2x"></i>
+    </div>
+    <h3 class="text-xl font-semibold text-center mb-3">Front-End Development</h3>
+    <p class="text-gray-400 text-center text-sm">
+        Designing interactive and responsive interfaces focused on user experience and performance.
+    </p>
+</div>
+
+<!-- Back-End Development -->
+<div class="card-hover bg-[#131C31] p-6 rounded-lg">
+    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+        <i class="ri-database-2-line text-primary ri-2x"></i>
+    </div>
+    <h3 class="text-xl font-semibold text-center mb-3">Back-End Development</h3>
+    <p class="text-gray-400 text-center text-sm">
+        Building robust server-side logic, database structures, and API integrations for dynamic functionality.
+    </p>
+</div>
+                <!-- Creative AI -->
+                <div class="card-hover bg-[#131C31] p-6 rounded-lg">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-brain-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Creative AI</h3>
+                    <p class="text-gray-400 text-center text-sm">
+                        Developing innovative AI solutions for content generation, image creation, and creative workflows.
+                    </p>
+                </div>
+                
+                <!-- n8n Automation -->
+                
+                <!-- Cloud Services -->
+                <div class="card-hover bg-[#131C31] p-6 rounded-lg">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-cloud-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Cloud Services</h3>
+                    <p class="text-gray-400 text-center text-sm">
+                        Deploying and managing solutions on AWS, Google Cloud, and Azure for scalable operations.
+                    </p>
+                </div>
+                
+                <div class="card-hover bg-[#131C31] p-6 rounded-lg">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-flow-chart text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">n8n Automation</h3>
+                    <p class="text-gray-400 text-center text-sm">
+                        Building complex automation workflows that connect apps and services for seamless operations.
+                    </p>
+                </div>
+                
+               
+                
+                <!-- API Integration -->
+                <div class="card-hover bg-[#131C31] p-6 rounded-lg">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-code-box-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">API Integration</h3>
+                    <p class="text-gray-400 text-center text-sm">
+                        Connecting systems and services through robust API implementations for seamless data flow.
+                    </p>
+                </div>
+                
+            
+  
+
+                <!-- Process Optimization -->
+                <div class="card-hover bg-[#131C31] p-6 rounded-lg">
+                    <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-settings-line text-primary ri-2x"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-3">Process Optimization</h3>
+                    <p class="text-gray-400 text-center text-sm">
+                        Streamlining business processes through intelligent automation and workflow redesign.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Technologies -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-semibold mb-8 text-center">Technologies I Work With</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="fab fa-python fa-2x" style="color:#3776AB;"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Python</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-javascript-fill text-[#F7DF1E] ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">JavaScript</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-reactjs-fill text-[#61DAFB] ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">React</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-database-2-line text-[#4479A1] ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">SQL</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-terminal-box-fill text-[#4EAA25] ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Node.js</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 2%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+    <div class="w-12 h-12 flex items-center justify-center">
+        <i class="fab fa-php fa-2x" style="color: #4479A1;"></i>
+
+    </div>
+    <div>
+        <h4 class="font-medium">php                          </h4>
+        <div class="progress-bar mt-2">
+            <div class="progress-fill" style="width: 88%"></div>
+        </div>
+    </div>
+</div>
+                    
+                   
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-database-fill text-[#47A248] ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">MongoDB</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 8%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="ri-github-fill text-white ri-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Git/GitHub</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 62%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#131C31] p-5 rounded-lg flex items-center gap-4">
+                        <div class="w-12 h-12 flex items-center justify-center">
+                            <i class="fab fa-docker fa-2x" style="color: #0db7ed;"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium">Docker</h4>
+                            <div class="progress-bar mt-2">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Performance Analytics Section -->
+    <!-- <section class="py-20 bg-[#0D1425]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">Analytics</div>
+                <h2 class="text-3xl md:text-4xl font-bold">AI Performance Metrics</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-4">
+                    Quantifiable results from AI implementations showing impact on business operations and efficiency.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-[#131C31] p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">Automation Efficiency Gains</h3>
+                    <div id="efficiencyChart" class="w-full h-80"></div>
+                </div>
+                
+                <div class="bg-[#131C31] p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">AI Solution Distribution</h3>
+                    <div id="solutionDistributionChart" class="w-full h-80"></div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">Portfolio</div>
+                <h2 class="text-3xl md:text-4xl font-bold">Featured Projects</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-4">
+                    Showcasing innovative AI and automation solutions that have delivered measurable results for clients across various industries.
+                </p>
+            </div>
+            
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex bg-[#131C31] p-1 rounded-full">
+                    <button class="px-5 py-2 rounded-full bg-primary text-white whitespace-nowrap">All Projects</button>
+                    <button class="px-5 py-2 rounded-full text-white hover:text-primary whitespace-nowrap">AI Solutions</button>
+                    <button class="px-5 py-2 rounded-full text-white hover:text-primary whitespace-nowrap">Automation</button>
+                    <button class="px-5 py-2 rounded-full text-white hover:text-primary whitespace-nowrap">Web Apps</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=AI%2520powered%2520content%2520generation%2520platform%2520interface%2520with%2520modern%2520UI%252C%2520showing%2520text%2520generation%2520capabilities%252C%2520professional%2520dashboard%2520with%2520analytics%252C%2520dark%2520mode%2520interface%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12347&orientation=landscape" alt="AI Content Platform" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">AI Content Generation Platform</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            A comprehensive platform leveraging GPT models to generate high-quality content for marketing teams.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">Creative AI</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">React</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=n8n%2520automation%2520workflow%2520dashboard%2520showing%2520complex%2520business%2520process%2520automation%252C%2520connected%2520nodes%252C%2520data%2520flow%2520visualization%252C%2520professional%2520interface%252C%2520dark%2520mode%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12348&orientation=landscape" alt="Workflow Automation" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">Enterprise Workflow Automation</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            End-to-end automation solution for a financial services company, reducing manual processes by 85%.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">n8n</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">API Integration</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=AI%2520powered%2520data%2520analytics%2520dashboard%2520with%2520charts%252C%2520graphs%252C%2520predictive%2520analytics%2520visualizations%252C%2520business%2520intelligence%2520interface%252C%2520professional%2520design%252C%2520dark%2520mode%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12349&orientation=landscape" alt="Predictive Analytics" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">Predictive Analytics System</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Machine learning solution that predicts customer behavior with 92% accuracy for an e-commerce platform.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">Machine Learning</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">TensorFlow</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=AI%2520image%2520generation%2520interface%2520showing%2520creative%2520visual%2520content%2520being%2520produced%252C%2520image%2520editing%2520tools%252C%2520professional%2520design%2520software%252C%2520dark%2520mode%2520interface%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12350&orientation=landscape" alt="AI Image Generator" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">AI Image Generation Tool</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Custom image generation solution for a design agency, reducing image creation time by 75%.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">Creative AI</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Stable Diffusion</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Node.js</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=intelligent%2520customer%2520service%2520chatbot%2520interface%2520with%2520conversation%2520flow%252C%2520AI%2520powered%2520responses%252C%2520analytics%2520dashboard%252C%2520professional%2520design%252C%2520dark%2520mode%2520interface%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12351&orientation=landscape" alt="AI Chatbot" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">Intelligent Customer Service Chatbot</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            AI-powered chatbot handling 70% of customer inquiries without human intervention for a SaaS company.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">NLP</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Python</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">React</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card card-hover bg-[#131C31] rounded-lg overflow-hidden">
+                    <img src="https://readdy.ai/api/search-image?query=data%2520integration%2520platform%2520showing%2520connected%2520systems%252C%2520API%2520management%2520interface%252C%2520data%2520flow%2520visualization%252C%2520professional%2520enterprise%2520software%252C%2520dark%2520mode%2520interface%252C%2520high%2520quality%2520screenshot&width=600&height=400&seq=12352&orientation=landscape" alt="Data Integration" class="w-full h-60 object-cover">
+                    <div class="project-overlay">
+                        <h3 class="text-xl font-semibold mb-2">Enterprise Data Integration Platform</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Unified data platform connecting 15+ systems for real-time data access and analysis.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary bg-opacity-20 text-primary text-xs px-3 py-1 rounded-full">API Integration</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">Node.js</span>
+                            <span class="bg-[#1E293B] text-gray-300 text-xs px-3 py-1 rounded-full">MongoDB</span>
+                        </div>
+                        <a href="#" class="text-primary hover:underline text-sm flex items-center gap-1">
+                            View Details <i class="ri-arrow-right-line"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="bg-primary text-white px-6 py-3 rounded-button whitespace-nowrap hover:bg-opacity-90 transition">View All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-[#0D1425]">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+            <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">Experience</div>
+            <h2 class="text-3xl md:text-4xl font-bold">My Learning Journey</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mt-4">
+              Ongoing exploration of digital development and AI through practical learning, hands-on projects, and recognized online certifications.
+            </p>
+          </div>
+      
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Learning Experience -->
+            <div>
+              <h3 class="text-2xl font-semibold mb-8 flex items-center">
+                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                  <i class="ri-book-open-line text-primary"></i>
+                </div>
+                Learning Experience
+              </h3>
+      
+              <div class="space-y-8">
+                <!-- Program 1 -->
+                <div class="timeline-item pb-8">
+                  <div class="flex justify-between mb-2">
+                    <h4 class="font-semibold">Full-Stack Web Development Student</h4>
+                    <span class="text-primary text-sm">2024 - Present</span>
+                  </div>
+                  <h5 class="text-gray-400 mb-3">OFPPT - Développement Digital</h5>
+                  <p class="text-gray-300 text-sm">
+                    First-year student building core skills in front-end and back-end technologies, focusing on web application development and real-world practices.
+                  </p>
+                </div>
+      
+                <!-- Program 2 -->
+                <div class="timeline-item pb-8">
+                  <div class="flex justify-between mb-2">
+                    <h4 class="font-semibold">Back-End Development Program</h4>
+                    <span class="text-primary text-sm">Mar 2025 - Present</span>
+                  </div>
+                  <h5 class="text-gray-400 mb-3">ALX Africa</h5>
+                  <p class="text-gray-300 text-sm">
+                    Participating in ALX's intensive backend development program to enhance my understanding of scalable server-side applications and industry practices.
+                  </p>
+                </div>
+              </div>
+            </div>
+      
+            <!-- Education & Certifications -->
+            <div>
+              <h3 class="text-2xl font-semibold mb-8 flex items-center">
+                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                  <i class="ri-graduation-cap-line text-primary"></i>
+                </div>
+                Education & Certifications
+              </h3>
+      
+              <div class="space-y-8">
+                <!-- Education -->
+                <div class="timeline-item pb-8">
+                  <div class="flex justify-between mb-2">
+                    <h4 class="font-semibold">Baccalauréat - Sciences Physiques</h4>
+                    <span class="text-primary text-sm">2023</span>
+                  </div>
+                  <h5 class="text-gray-400 mb-3">Moroccan National Education</h5>
+                  <p class="text-gray-300 text-sm">
+                    Obtained a high school diploma in Physical Sciences with strong fundamentals in mathematics and analytical thinking.
+                  </p>
+                </div>
+      
+                <!-- Certifications -->
+                <div>
+                  <h4 class="font-semibold mb-4">Online Certifications</h4>
+                  <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="ri-check-line text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-medium">Responsive Web Design</h5>
+                        <p class="text-gray-400 text-sm">freeCodeCamp, 2024</p>
+                      </div>
+                    </div>
+      
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="ri-check-line text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-medium">JavaScript Algorithms and Data Structures</h5>
+                        <p class="text-gray-400 text-sm">freeCodeCamp, 2024</p>
+                      </div>
+                    </div>
+      
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="ri-check-line text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="font-medium">Python for Beginners</h5>
+                        <p class="text-gray-400 text-sm">freeCodeCamp, 2025</p>
+                      </div>
+                    </div>
+      
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    <!-- Testimonials Section -->
+   
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#0D1425]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up" data-aos-delay="200">
+                <div class="inline-block bg-primary bg-opacity-10 text-primary px-4 py-1 rounded-full text-sm font-medium mb-4">Contact</div>
+                <h2 class="text-3xl md:text-4xl font-bold">Get In Touch</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mt-4">
+                    Interested in working together? Let's discuss how my AI and automation expertise can help your business grow.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <div class="bg-[#131C31] p-6 rounded-lg mb-8">
+                        <h3 class="text-xl font-semibold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-mail-line text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Email</h4>
+                                    <a href="mailto:benhadiyassinee@gmail.com" class="text-gray-300 hover:text-primary transition">benhadiyassinee@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-phone-line text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Phone</h4>
+                                    <a href="tel:+212656620205" class="text-gray-300 hover:text-primary transition">+212 656620205</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i class="ri-map-pin-line text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium mb-1">Location</h4>
+                                    <p class="text-gray-300">Casablanca, Morocco</p>
+                                </div>
+                            </div>
+                            
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="bg-[#131C31] p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-6">Connect With Me</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://www.linkedin.com/in/yassine-benhadi-279992354/" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                                <i class="ri-linkedin-fill text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                                <i class="ri-github-fill text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                                <i class="ri-twitter-x-fill text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                                <i class="ri-medium-fill text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="bg-[#131C31] p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-6">Send Me a Message</h3>
+                        
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-300 mb-2">Name</label>
+                                    <input type="text" id="name" class="w-full bg-[#1E293B] border-none text-gray-300 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your name">
+                                </div>
+                                
+                                <div>
+                                    <label for="email" class="block text-gray-300 mb-2">Email</label>
+                                    <input type="email" id="email" class="w-full bg-[#1E293B] border-none text-gray-300 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your email">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full bg-[#1E293B] border-none text-gray-300 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Subject">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-300 mb-2">Message</label>
+                                <textarea id="message" rows="5" class="w-full bg-[#1E293B] border-none text-gray-300 px-4 py-3 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your message"></textarea>
+                            </div>
+                            
+                            <div class="flex items-center mb-6">
+                                <input type="checkbox" id="consent" class="custom-checkbox mr-3">
+                                <label for="consent" class="text-gray-300 text-sm">I agree to the processing of personal data in accordance with the privacy policy</label>
+                            </div>
+                            
+                            <button type="submit" class="bg-primary text-white px-6 py-3 rounded-button whitespace-nowrap hover:bg-opacity-90 transition w-full md:w-auto">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-[#131C31] pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Logo and Info -->
+                <div>
+                    <a href="#" class="text-2xl font-['Pacifico'] text-white flex items-center mb-4">
+                        <span class="bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center mr-2">Y</span>
+                        <span>Yassine</span>
+                    </a>
+                    <p class="text-gray-400 mb-4">
+                        Transforming businesses through innovative AI solutions and intelligent automation workflows.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                            <i class="ri-linkedin-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                            <i class="ri-github-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                            <i class="ri-twitter-x-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center hover:bg-primary transition">
+                            <i class="ri-medium-fill text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-primary transition">About Me</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-primary transition">Skills</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-primary transition">Projects</a></li>
+                        <li><a href="#experience" class="text-gray-400 hover:text-primary transition">Experience</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-primary transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Creative AI Solutions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">n8n Workflow Automation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Machine Learning Implementation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">API Integration</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition">Process Optimization</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Stay Updated</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to my newsletter for the latest AI and automation insights.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email address" class="bg-[#1E293B] border-none text-gray-300 px-4 py-3 rounded-l-button focus:outline-none w-full">
+                        <button type="submit" class="bg-primary text-white px-4 py-3 rounded-r-button whitespace-nowrap hover:bg-opacity-90 transition">
+                            <i class="ri-send-plane-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 Yassine Benhadi. All Rights Reserved.</p>
+                    <div class="flex space-x-4 text-sm">
+                        <a href="#" class="text-gray-400 hover:text-primary transition">Privacy Policy</a>
+                        <span class="text-gray-700">|</span>
+                        <a href="#" class="text-gray-400 hover:text-primary transition">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script id="navigationScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script id="progressBarsScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation for progress bars
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.width = entry.target.style.width;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            progressBars.forEach(bar => {
+                observer.observe(bar);
+            });
+        });
+    </script>
+
+    <script id="chartsScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efficiency Chart
+            const efficiencyChart = echarts.init(document.getElementById('efficiencyChart'));
+            const efficiencyOption = {
+                animation: false,
+                tooltip: {
+                    trigger: 'axis',
+                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                legend: {
+                    data: ['Before Automation', 'After Automation'],
+                    textStyle: {
+                        color: '#e5e7eb'
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Data Processing', 'Content Creation', 'Customer Support', 'Reporting', 'Onboarding'],
+                    axisLine: {
+                        lineStyle: {
+                            color: '#4b5563'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#e5e7eb'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    name: 'Hours per Week',
+                    nameTextStyle: {
+                        color: '#e5e7eb'
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: '#4b5563'
+                        }
+                    },
+                    axisLabel: {
+                        color: '#e5e7eb'
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#374151'
+                        }
+                    }
+                },
+                series: [
+                    {
+                        name: 'Before Automation',
+                        type: 'bar',
+                        data: [24, 18, 30, 12, 15],
+                        itemStyle: {
+                            color: 'rgba(252, 141, 98, 1)'
+                        },
+                        barWidth: '20%'
+                    },
+                    {
+                        name: 'After Automation',
+                        type: 'bar',
+                        data: [4, 5, 8, 2, 3],
+                        itemStyle: {
+                            color: 'rgba(87, 181, 231, 1)'
+                        },
+                        barWidth: '20%'
+                    }
+                ]
+            };
+            efficiencyChart.setOption(efficiencyOption);
+            // Solution Distribution Chart
+            const solutionDistributionChart = echarts.init(document.getElementById('solutionDistributionChart'));
+            const solutionDistributionOption = {
+                animation: false,
+                tooltip: {
+                    trigger: 'item',
+                    backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                    textStyle: {
+                        color: '#1f2937'
+                    }
+                },
+                legend: {
+                    orient: 'vertical',
+                    right: 10,
+                    top: 'center',
+                    textStyle: {
+                        color: '#e5e7eb'
+                    }
+                },
+                series: [
+                    {
+                        name: 'AI Solutions',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 10,
+                            borderColor: '#131C31',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: false
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontSize: '14',
+                                fontWeight: 'bold',
+                                color: '#ffffff'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            { value: 35, name: 'Workflow Automation', itemStyle: { color: 'rgba(87, 181, 231, 1)' } },
+                            { value: 25, name: 'Creative AI', itemStyle: { color: 'rgba(141, 211, 199, 1)' } },
+                            { value: 20, name: 'Data Analytics', itemStyle: { color: 'rgba(251, 191, 114, 1)' } },
+                            { value: 15, name: 'API Integration', itemStyle: { color: 'rgba(252, 141, 98, 1)' } },
+                            { value: 5, name: 'Other', itemStyle: { color: '#718096' } }
+                        ]
+                    }
+                ]
+            };
+            solutionDistributionChart.setOption(solutionDistributionOption);
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                efficiencyChart.resize();
+                solutionDistributionChart.resize();
+            });
+        });
+    </script>
+
+    <script id="formValidationScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.querySelector('form');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Basic form validation would go here
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value;
+                    const consent = document.getElementById('consent').checked;
+                    
+                    if (!name || !email || !subject || !message) {
+                        alert('Please fill in all required fields');
+                        return;
+                    }
+                    
+                    if (!consent) {
+                        alert('Please agree to the privacy policy');
+                        return;
+                    }
+                    
+                    // Form submission logic would go here
+                    alert('Thank you for your message! I will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
